@@ -87,4 +87,12 @@ LESSONS = [
             "and exit status back to the agent."
         ),
     },
+    {
+        "title": "System Prompt",
+        "summary": (
+            "Defined the shared agent instruction text that tells Gemini how to behave, "
+            "which tools are available, and how to stay scoped to the allowed working "
+            "directory while completing future coding tasks."
+        ),
+    },
 ]
