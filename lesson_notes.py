@@ -119,4 +119,12 @@ LESSONS = [
             "steps as part of a conversation loop."
         ),
     },
+    {
+        "title": "Agent Loop",
+        "summary": (
+            "Extended the agent to keep cycling through model responses and tool calls until "
+            "the task is done, which is the core loop that makes the CLI behave like a real "
+            "coding agent rather than a one-shot prompt wrapper."
+        ),
+    },
 ]
