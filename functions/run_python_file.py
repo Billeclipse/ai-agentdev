@@ -1,6 +1,5 @@
 import os
 import subprocess
-import sys
 
 from google.genai import types
 
@@ -8,22 +7,26 @@ from config import EXECUTION_TIMEOUT_SECONDS
 from functions.path_utils import is_within_directory, resolve_path
 
 
-def run_python_file(working_directory, file_path, args=[]):
+def run_python_file(working_directory, file_path, args=None):
     if not is_within_directory(working_directory, file_path):
         return f'Error: Cannot execute "{file_path}" as it is outside the permitted working directory'
 
-    abs_working_directory, target_file_path = resolve_path(working_directory, file_path)
+    absolute_working_directory, absolute_file_path = resolve_path(working_directory, file_path)
 
-    if not os.path.exists(target_file_path):
-        return f'Error: File "{file_path}" not found.'
+    if not os.path.isfile(absolute_file_path):
+        return f'Error: "{file_path}" does not exist or is not a regular file'
 
-    if not target_file_path.endswith(".py"):
-        return f'Error: "{file_path}" is not a Python file.'
+    if not absolute_file_path.endswith(".py"):
+        return f'Error: "{file_path}" is not a Python file'
+
+    command = ["python", absolute_file_path]
+    if args:
+        command.extend(args)
 
     try:
-        completed = subprocess.run(
-            [sys.executable, target_file_path, *args],
-            cwd=abs_working_directory,
+        completed_process = subprocess.run(
+            command,
+            cwd=absolute_working_directory,
             capture_output=True,
             text=True,
             timeout=EXECUTION_TIMEOUT_SECONDS,
@@ -32,14 +35,14 @@ def run_python_file(working_directory, file_path, args=[]):
         return f"Error: executing Python file: {exc}"
 
     output_parts = []
-    if completed.stdout:
-        output_parts.append(f"STDOUT:\n{completed.stdout.rstrip()}")
-    if completed.stderr:
-        output_parts.append(f"STDERR:\n{completed.stderr.rstrip()}")
-    if completed.returncode != 0:
-        output_parts.append(f"Process exited with code {completed.returncode}")
-    if not output_parts:
-        return "No output produced."
+    if completed_process.returncode != 0:
+        output_parts.append(f"Process exited with code {completed_process.returncode}")
+    if completed_process.stdout:
+        output_parts.append(f"STDOUT:\n{completed_process.stdout.rstrip()}")
+    if completed_process.stderr:
+        output_parts.append(f"STDERR:\n{completed_process.stderr.rstrip()}")
+    if not completed_process.stdout and not completed_process.stderr:
+        output_parts.append("No output produced")
     return "\n".join(output_parts)
 
 
@@ -62,4 +65,3 @@ schema_run_python_file = types.FunctionDeclaration(
         required=["file_path"],
     ),
 )
-
