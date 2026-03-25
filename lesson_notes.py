@@ -103,4 +103,12 @@ LESSONS = [
             "and prepare for multi-step agent loops."
         ),
     },
+    {
+        "title": "More Declarations",
+        "summary": (
+            "Expanded the tool definitions with additional function declarations for file "
+            "reading, file writing, and Python execution so the agent can choose from a "
+            "broader set of structured actions."
+        ),
+    },
 ]
