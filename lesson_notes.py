@@ -95,4 +95,12 @@ LESSONS = [
             "directory while completing future coding tasks."
         ),
     },
+    {
+        "title": "Function Declaration",
+        "summary": (
+            "Introduced the Gemini function declaration layer so the agent can advertise "
+            "tool schemas to the model, bind model-selected tool calls back to Python, "
+            "and prepare for multi-step agent loops."
+        ),
+    },
 ]
