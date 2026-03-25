@@ -1,5 +1,11 @@
 class Calculator:
     def __init__(self):
+        self.operators = {
+            "+": lambda a, b: a + b,
+            "-": lambda a, b: a - b,
+            "*": lambda a, b: a * b,
+            "/": lambda a, b: a / b,
+        }
         self.precedence = {
             "+": 1,
             "-": 1,
@@ -8,54 +14,46 @@ class Calculator:
         }
 
     def evaluate(self, expression):
-        tokens = expression.split()
-        if not tokens:
+        if not expression or expression.isspace():
             return None
+        tokens = expression.strip().split()
+        return self._evaluate_infix(tokens)
 
+    def _evaluate_infix(self, tokens):
         values = []
         operators = []
 
         for token in tokens:
-            if self._is_number(token):
-                values.append(float(token))
-                continue
-
-            if token not in self.precedence:
-                raise ValueError(f"Invalid operator: {token}")
-
-            while operators and self.precedence[operators[-1]] >= self.precedence[token]:
-                self._apply_operator(values, operators.pop())
-            operators.append(token)
+            if token in self.operators:
+                while (
+                    operators
+                    and operators[-1] in self.operators
+                    and self.precedence[operators[-1]] >= self.precedence[token]
+                ):
+                    self._apply_operator(operators, values)
+                operators.append(token)
+            else:
+                try:
+                    values.append(float(token))
+                except ValueError:
+                    raise ValueError(f"invalid token: {token}")
 
         while operators:
-            self._apply_operator(values, operators.pop())
+            self._apply_operator(operators, values)
 
         if len(values) != 1:
-            raise ValueError("Invalid expression")
+            raise ValueError("invalid expression")
 
-        result = values[0]
-        if result.is_integer():
-            return int(result)
-        return result
+        return values[0]
 
-    def _apply_operator(self, values, operator):
+    def _apply_operator(self, operators, values):
+        if not operators:
+            return
+
+        operator = operators.pop()
         if len(values) < 2:
-            raise ValueError("Not enough operands")
-        right = values.pop()
-        left = values.pop()
+            raise ValueError(f"not enough operands for operator {operator}")
 
-        if operator == "+":
-            values.append(left + right)
-        elif operator == "-":
-            values.append(left - right)
-        elif operator == "*":
-            values.append(left * right)
-        elif operator == "/":
-            values.append(left / right)
-
-    def _is_number(self, token):
-        try:
-            float(token)
-            return True
-        except ValueError:
-            return False
+        b = values.pop()
+        a = values.pop()
+        values.append(self.operators[operator](a, b))
