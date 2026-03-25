@@ -5,6 +5,7 @@ from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 
+from call_function import available_functions
 from prompts import system_prompt
 
 
@@ -29,6 +30,7 @@ def main():
         model=MODEL_NAME,
         contents=messages,
         config=types.GenerateContentConfig(
+            tools=[available_functions],
             system_instruction=system_prompt,
             temperature=0,
         ),
@@ -36,6 +38,11 @@ def main():
 
     if response.usage_metadata is None:
         raise RuntimeError("Gemini API response did not include usage metadata.")
+
+    if response.function_calls:
+        for function_call in response.function_calls:
+            print(f"Calling function: {function_call.name}({function_call.args})")
+        return
 
     if args.verbose:
         print(f"User prompt: {args.user_prompt}")
