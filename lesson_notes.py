@@ -63,4 +63,12 @@ LESSONS = [
             "attempt to escape the permitted project scope."
         ),
     },
+    {
+        "title": "Get File Content",
+        "summary": (
+            "Added a scoped file-reading tool that returns file contents as text, guards "
+            "against paths outside the working directory, and truncates large files so the "
+            "LLM does not consume excessive tokens."
+        ),
+    },
 ]
