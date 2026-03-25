@@ -11,16 +11,18 @@ def write_file(working_directory, file_path, content):
 
     _, target_file_path = resolve_path(working_directory, file_path)
 
+    if os.path.isdir(target_file_path):
+        return f'Error: Cannot write to "{file_path}" as it is a directory'
+
     try:
         parent_directory = os.path.dirname(target_file_path)
         if parent_directory:
             os.makedirs(parent_directory, exist_ok=True)
         with open(target_file_path, "w", encoding="utf-8") as file:
             file.write(content)
+        return f'Successfully wrote to "{file_path}" ({len(content)} characters written)'
     except Exception as exc:
         return f"Error: {exc}"
-
-    return f'Successfully wrote to "{file_path}" ({len(content)} characters written)'
 
 
 schema_write_file = types.FunctionDeclaration(
