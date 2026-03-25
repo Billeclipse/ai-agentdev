@@ -79,4 +79,12 @@ LESSONS = [
             "sandboxed project scope."
         ),
     },
+    {
+        "title": "Run Python",
+        "summary": (
+            "Added a controlled execution tool that can run Python files from the allowed "
+            "working directory, pass arguments through safely, and report stdout, stderr, "
+            "and exit status back to the agent."
+        ),
+    },
 ]
