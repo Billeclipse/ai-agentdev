@@ -1,0 +1,66 @@
+LESSONS = [
+    {
+        "title": "Python Setup",
+        "summary": (
+            "Initialized the project with uv, created the virtual environment, pinned the "
+            "starter dependencies, and verified the repository could run a minimal main.py "
+            "through uv in the isolated environment."
+        ),
+    },
+    {
+        "title": "Gemini API",
+        "summary": (
+            "Connected the project to Google's Gemini API by loading GEMINI_API_KEY from "
+            "a local .env file, constructing a genai client, and issuing the first "
+            "generate_content request to gemini-2.5-flash."
+        ),
+    },
+    {
+        "title": "Token Metadata",
+        "summary": (
+            "Added response usage reporting so the CLI can show prompt and response token "
+            "counts, which helps track API usage and detect failures where usage metadata "
+            "is unexpectedly missing."
+        ),
+    },
+    {
+        "title": "User Input",
+        "summary": (
+            "Replaced the hard-coded Gemini prompt with a required command-line argument "
+            "using argparse so the CLI can answer arbitrary user prompts without changing "
+            "source code."
+        ),
+    },
+    {
+        "title": "Multiple Messages",
+        "summary": (
+            "Moved from sending a raw prompt string to sending a list of types.Content "
+            "messages with explicit roles, which establishes the conversation structure "
+            "needed for later multi-step agent behavior."
+        ),
+    },
+    {
+        "title": "Verbose Output",
+        "summary": (
+            "Introduced the optional --verbose flag so debug metadata such as the user "
+            "prompt and token counts can be shown during development without making the "
+            "default CLI output noisy."
+        ),
+    },
+    {
+        "title": "Calculator App",
+        "summary": (
+            "Added the sample calculator project the agent will eventually inspect and "
+            "modify, including its evaluator, JSON renderer, CLI entrypoint, and unit "
+            "tests for arithmetic and invalid-expression handling."
+        ),
+    },
+    {
+        "title": "Get Files",
+        "summary": (
+            "Implemented a filesystem tool that safely lists files relative to an allowed "
+            "working directory, reports file size and directory status, and rejects any "
+            "attempt to escape the permitted project scope."
+        ),
+    },
+]
