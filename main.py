@@ -5,7 +5,7 @@ from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 
-from call_function import available_functions
+from call_function import available_functions, call_function
 from prompts import system_prompt
 
 
@@ -40,8 +40,18 @@ def main():
         raise RuntimeError("Gemini API response did not include usage metadata.")
 
     if response.function_calls:
-        for function_call in response.function_calls:
-            print(f"Calling function: {function_call.name}({function_call.args})")
+        function_results = []
+        for function_call_item in response.function_calls:
+            function_call_result = call_function(function_call_item, verbose=args.verbose)
+            if not function_call_result.parts:
+                raise RuntimeError("Function call result did not include any parts")
+            if function_call_result.parts[0].function_response is None:
+                raise RuntimeError("Function call result did not include a function response")
+            if function_call_result.parts[0].function_response.response is None:
+                raise RuntimeError("Function call result did not include response data")
+            function_results.append(function_call_result.parts[0])
+            if args.verbose:
+                print(f"-> {function_call_result.parts[0].function_response.response}")
         return
 
     if args.verbose:
