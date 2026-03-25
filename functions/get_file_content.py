@@ -17,13 +17,12 @@ def get_file_content(working_directory, file_path):
 
     try:
         with open(target_file_path, "r", encoding="utf-8") as file:
-            content = file.read()
+            content = file.read(MAX_CHARS)
+            if file.read(1):
+                content += f'[...File "{file_path}" truncated at {MAX_CHARS} characters]'
+        return content
     except Exception as exc:
         return f"Error: {exc}"
-
-    if len(content) > MAX_CHARS:
-        return content[:MAX_CHARS] + f'\n[...File "{file_path}" truncated at {MAX_CHARS} characters]'
-    return content
 
 
 schema_get_file_content = types.FunctionDeclaration(
