@@ -71,4 +71,12 @@ LESSONS = [
             "LLM does not consume excessive tokens."
         ),
     },
+    {
+        "title": "Write Files",
+        "summary": (
+            "Added a scoped file-writing tool that can create or overwrite files inside the "
+            "permitted working directory while rejecting any path that would escape the "
+            "sandboxed project scope."
+        ),
+    },
 ]
