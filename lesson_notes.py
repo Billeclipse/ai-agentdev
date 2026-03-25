@@ -127,4 +127,12 @@ LESSONS = [
             "coding agent rather than a one-shot prompt wrapper."
         ),
     },
+    {
+        "title": "Update Code",
+        "summary": (
+            "Adjusted the agent's code to incorporate the current tool and loop behavior, "
+            "keeping the implementation aligned with the growing function-calling workflow "
+            "described by the earlier lessons."
+        ),
+    },
 ]
