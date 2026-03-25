@@ -111,4 +111,12 @@ LESSONS = [
             "broader set of structured actions."
         ),
     },
+    {
+        "title": "Calling Functions",
+        "summary": (
+            "Wired the model-selected function calls back into Python so the agent can invoke "
+            "registered tools, feed the results back to Gemini, and iterate through tool-use "
+            "steps as part of a conversation loop."
+        ),
+    },
 ]
